@@ -270,6 +270,20 @@ footer{position:relative;margin-top:clamp(72px,8vw,110px);padding-top:26px;borde
   .vsl{box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 4px rgba(255,194,26,.9)}
 }
 </style>
+<!-- Meta Pixel · 365 Noites com Jesus -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1212309857888353');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1212309857888353&ev=PageView&noscript=1" alt=""></noscript>
+<!-- Fim do Meta Pixel -->
 </head>
 <body>
 
@@ -608,6 +622,24 @@ footer{position:relative;margin-top:clamp(72px,8vw,110px);padding-top:26px;borde
   });
   document.querySelectorAll('a[href="#oferta"]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); });
+  });
+
+
+  // Meta Pixel: eventos da página
+  var PROD = {content_name:'365 Noites com Jesus', content_type:'product', currency:'BRL', value:17.90};
+  function px(tipo, ev, dados){ try { if (window.fbq) fbq(tipo, ev, dados || {}); } catch(e){} }
+  var vcOk = false;
+  var vcIo = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting && !vcOk){ vcOk = true; px('track','ViewContent', PROD); vcIo.disconnect(); } });
+  }, {threshold:.35});
+  vcIo.observe(document.getElementById('oferta'));
+  var vslOk = false;
+  document.querySelector('.vsl').addEventListener('click', function(){ if (!vslOk){ vslOk = true; px('trackCustom','PlayVSL', PROD); } });
+  document.querySelectorAll('[data-checkout]').forEach(function(a, i){
+    a.addEventListener('click', function(ev){
+      px('trackCustom','CliqueComprar', Object.assign({posicao: a.closest('.sticky') ? 'botao_fixo' : (a.closest('.final') ? 'final' : 'oferta')}, PROD));
+      if (window.fbq && !ev.metaKey && !ev.ctrlKey){ ev.preventDefault(); var href = a.href; setTimeout(function(){ location.href = href; }, 250); }
+    });
   });
 
   // Mantém UTMs da página no link do checkout
