@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>365 Noites com Jesus · Cartinhas de oração para a hora de dormir</title>
+<meta name="description" content="365 cartinhas de oração ilustradas para ler com seu filho na hora de dormir. 4x de R$ 5,06 ou R$ 17,90 à vista.">
+<meta property="og:title" content="365 Noites com Jesus">
+<meta property="og:description" content="Seu filho dorme conversando com Jesus. Toda noite.">
+<meta property="og:image" content="assets/img/produto.webp">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/fonts/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/fonts/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  /* Identidade do 365 Noites: céu da noite, estrelas douradas, papel branco da carta */
+  --night:#1A2463; --night-2:#243194; --night-deep:#111845;
+  --gold:#FFC21A; --gold-d:#F2AE00; --gold-l:#FFE08A;
+  --ink:#141833; --muted:#5D6280; --line:#E4E6F0; --white:#fff; --red:#E3262C; --green:#1F9D55;
+  --wrap:1180px; --pad:clamp(20px,4vw,48px); --top:44px;
+  --h:"Bricolage",system-ui,sans-serif; --b:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--b);font-weight:500;color:var(--ink);background:var(--white);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-top:var(--top);padding-bottom:84px;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:-.035em;line-height:.98}
+h2{font-size:clamp(38px,5.4vw,74px)}
+h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;line-height:1.1}
+.gold{color:var(--gold)}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:36ch}
+.night{background-color:var(--night);background-image:url(assets/img/estrelas.png),radial-gradient(120% 80% at 50% 0%,var(--night-2) 0%,var(--night) 55%,var(--night-deep) 100%);background-size:700px 700px,100% 100%;color:#fff}
+.night .eyebrow{color:var(--gold-l)}
+.night .lead{color:#C9CDEB}
+
+/* Botões: sempre quadrados */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--gold);color:var(--ink);text-decoration:none;font-family:var(--h);font-weight:800;font-size:clamp(18px,1.7vw,21px);letter-spacing:-.01em;padding:22px 34px;border:0;border-radius:0;cursor:pointer;transition:background .2s,transform .2s;box-shadow:0 12px 30px -12px rgba(242,174,0,.85)}
+.btn:hover{background:var(--gold-d);transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.full{width:100%}
+.btn.line{background:transparent;color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5);padding:18px 26px;font-size:18px}
+.btn.line:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.price-line{margin-top:14px;font-size:15px;color:var(--muted)}
+.price-line b{color:var(--ink)}
+.night .price-line{color:#C9CDEB}.night .price-line b{color:#fff}
+
+/* Barra do contador */
+.topbar{position:fixed;inset:0 0 auto 0;min-height:var(--top);z-index:50;background:var(--night-deep);color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;font-size:14px;font-weight:700;padding:8px 12px;text-align:center;line-height:1.3}
+.cd{font-family:var(--h);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.topbar .cd{color:var(--gold)}
+.topbar .sub{color:#B9BEE0;font-weight:600}
+
+/* Capa */
+.hero{padding:clamp(40px,6vw,76px) 0 clamp(64px,7vw,104px);text-align:center;position:relative}
+.hero .eyebrow{margin-bottom:22px}
+.hero h1{font-size:clamp(44px,7.4vw,106px);max-width:13ch;margin:0 auto}
+.hero .lead{margin:24px auto 0;max-width:30ch;font-size:clamp(19px,1.9vw,23px)}
+.vsl{position:relative;max-width:920px;margin:clamp(32px,4vw,48px) auto 0;aspect-ratio:16/9;background:#0b0f2e;overflow:hidden;cursor:pointer;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 6px rgba(255,194,26,.9)}
+.vsl img,.vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vsl .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--gold);color:var(--ink);display:grid;place-items:center;transition:transform .25s}
+.vsl:hover .play{transform:scale(1.06)}
+.vsl .play svg{width:34px;height:34px;margin-left:6px}
+.vsl .tag{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px}
+.hero .cta{margin-top:clamp(30px,3vw,42px)}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:14px;font-weight:700;color:#C9CDEB}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--gold)}
+
+/* Seções com foto inteira fixa no fundo */
+.fixa{position:relative;clip-path:inset(0);min-height:min(100vh,860px);display:flex;align-items:center;color:#fff}
+.fixa .bg{position:fixed;inset:0;z-index:-1}
+.fixa .bg img{width:100%;height:100%;object-fit:cover}
+.fixa .shade{position:absolute;inset:0;z-index:0}
+.fixa .wrap{position:relative;z-index:1;padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px)}
+.fixa .txt{max-width:560px}
+.fixa.dir .txt{margin-left:auto}
+.fixa h2{font-size:clamp(40px,5.2vw,72px);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.fixa .eyebrow{color:var(--gold-l)}
+.fixa .big{margin-top:22px;font-family:var(--h);font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.025em;line-height:1.1;color:var(--gold)}
+.fixa p.t{margin-top:18px;font-size:clamp(17px,1.5vw,20px);color:#E6E8F6;max-width:40ch}
+.fixa p.t b{color:#fff}
+
+/* Produto */
+.produto{padding:clamp(80px,10vw,140px) 0}
+.produto .head{text-align:center;max-width:860px;margin:0 auto}
+.produto .head .lead{margin:20px auto 0}
+.produto .show{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.produto .show img{box-shadow:0 30px 70px -30px rgba(26,36,99,.55)}
+.feats{border-top:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.feat .n{font-family:var(--h);font-weight:800;font-size:44px;letter-spacing:-.04em;line-height:1;color:var(--night-2)}
+.feat p{color:var(--muted);margin-top:6px}
+
+/* Ritual: animação no scroll */
+.ritual{position:relative;background:#fff;overflow:hidden}
+.ritual .sky{position:absolute;inset:0;opacity:0}
+.ritual .pin{height:100vh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(24px,4vw,64px);position:relative;z-index:1}
+.ritual .steps{display:grid;gap:clamp(16px,2.2vw,26px);margin-top:clamp(24px,3vw,40px)}
+.ritual .st{display:grid;grid-template-columns:54px 1fr;gap:14px;opacity:.28;transition:opacity .45s}
+.ritual .st.on{opacity:1}
+.ritual .st b{font-family:var(--h);font-weight:800;font-size:15px;letter-spacing:.1em;color:var(--gold-d);padding-top:5px}
+.ritual .st p{color:var(--muted);margin-top:4px}
+.ritual h2{transition:color .5s}
+.ritual.dark h2,.ritual.dark .st h3{color:#fff}
+.ritual.dark .st p{color:#C9CDEB}
+.ritual.dark .eyebrow{color:var(--gold-l)}
+.stage{position:relative;height:min(80vh,720px);perspective:1800px}
+.boxwrap{position:absolute;left:50%;bottom:2%;width:min(340px,36vh,64%);transform:translateX(-50%)}
+.boxwrap .cx{display:block;width:100%}
+.boxwrap .cx.b{position:relative;z-index:1;filter:drop-shadow(0 30px 40px rgba(20,24,51,.35))}
+.boxwrap .cx.f{position:absolute;left:0;top:0;z-index:3}
+.stage .carta{position:absolute;left:15%;width:70%;top:-8.2%;aspect-ratio:660/921;transform-style:preserve-3d;z-index:2}
+.stage .carta img{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 24px 50px -22px rgba(0,0,0,.55)}
+.stage .carta .f{transform:rotateY(180deg)}
+.stage .amem{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--h);font-weight:800;font-size:clamp(44px,5vw,72px);color:var(--gold);letter-spacing:-.03em;opacity:0;z-index:6;white-space:nowrap;text-shadow:0 0 40px rgba(255,194,26,.55)}
+
+/* Baralho interativo */
+.baralho{padding:clamp(56px,7vw,100px) 0 clamp(80px,10vw,130px);text-align:center}
+.baralho .lead{margin:18px auto 0}
+.mesa{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,32px);max-width:1040px;margin:clamp(44px,5vw,64px) auto 0;perspective:1600px}
+.mesa button{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:660/921;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.mesa button:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.mesa button:hover{transform:translateY(-8px)}
+.mesa button.open{transform:rotateY(180deg)}
+.mesa button.open:hover{transform:rotateY(180deg) translateY(-8px)}
+.mesa img{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
+.mesa .f{transform:rotateY(180deg)}
+.dica{display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap;margin-top:clamp(30px,3vw,44px)}
+.dica span{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#DDE0F5}
+.dica svg{width:22px;height:22px;color:var(--gold)}
+
+/* O que você recebe */
+.recebe{padding:clamp(80px,10vw,140px) 0}
+.recebe .head{text-align:center;max-width:820px;margin:0 auto}
+.recebe .head .lead{margin:18px auto 0}
+.itens{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,4vw,56px) clamp(20px,3vw,40px);margin-top:clamp(48px,5vw,72px)}
+.item .im{height:clamp(220px,22vw,290px);display:flex;align-items:flex-end;justify-content:center}
+.item .im img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.item .im img.sh{box-shadow:0 26px 50px -26px rgba(20,24,51,.55)}
+.item .n{display:inline-block;margin-top:24px;font-family:var(--h);font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--night-2);border-bottom:2px solid var(--gold);padding-bottom:3px}
+.item h3{margin-top:10px}
+.item p{color:var(--muted);margin-top:6px}
+
+/* Oferta */
+.oferta{padding:clamp(80px,10vw,140px) 0}
+.oferta .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.oferta .pic{position:sticky;top:110px}
+.oferta .pic img{width:100%;box-shadow:0 30px 70px -30px rgba(26,36,99,.55)}
+.box{border:2px solid var(--ink);padding:clamp(26px,3vw,40px);background:#fff}
+.box .eyebrow{color:var(--red)}
+.box h2{font-size:clamp(34px,3.8vw,52px);margin-top:10px}
+.stack{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.stack li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:start;font-weight:600}
+.stack li svg{width:22px;height:22px;color:var(--green);margin-top:2px}
+.stack li small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.stack li s{color:#9A9DB4;font-weight:700;white-space:nowrap}
+.stack li em{font-style:normal;color:var(--green);font-weight:800;white-space:nowrap}
+.preco{margin-top:24px;display:grid;gap:4px}
+.preco .de{color:#8B8FA8;font-weight:700}
+.preco .de s{text-decoration-thickness:2px}
+.preco .hoje{margin-top:10px;font-weight:800;color:var(--ink)}
+.preco .parc{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.preco .parc{flex-wrap:nowrap}
+.preco .parc .x{font-family:var(--h);font-weight:800;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.03em;white-space:nowrap}
+.preco .parc .valor{white-space:nowrap;font-family:var(--h);font-weight:800;font-size:clamp(58px,5.6vw,84px);letter-spacing:-.05em;line-height:.9;color:var(--night-2)}
+.preco .avista{color:var(--muted);font-weight:700;font-size:17px}
+.preco .avista b{color:var(--ink)}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:22px;font-weight:700;font-size:14px}
+.timer .cd{font-size:clamp(18px,2vw,22px);color:var(--red)}
+.box .btn{margin-top:18px}
+.pay{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:13px;font-weight:700;color:var(--muted)}
+
+/* Garantia */
+.garantia{padding:clamp(72px,8vw,110px) 0}
+.garantia .in{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;max-width:900px;margin:0 auto}
+.selo{width:clamp(140px,15vw,190px);aspect-ratio:1;background:var(--gold);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--h);font-weight:800;line-height:.9;transform:rotate(-4deg)}
+.selo b{display:block;font-size:clamp(60px,6.4vw,84px);letter-spacing:-.05em}
+.selo span{font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.garantia h2{font-size:clamp(32px,4vw,54px)}
+.garantia p{color:#C9CDEB;margin-top:14px;max-width:46ch;font-size:18px}
+
+/* FAQ */
+.faq{padding:clamp(80px,10vw,130px) 0}
+.faq .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px)}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--h);font-weight:700;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:26px;height:26px;position:relative;margin-top:2px}
+.faq summary i:before,.faq summary i:after{content:"";position:absolute;left:4px;right:4px;top:12px;height:2.5px;background:var(--night-2);transition:transform .25s}
+.faq summary i:after{transform:rotate(90deg)}
+.faq details[open] summary i:after{transform:rotate(0)}
+.faq details p{color:var(--muted);margin-top:12px;max-width:56ch}
+
+/* Final */
+.final{position:relative;color:#fff;text-align:center;overflow:hidden;border-radius:44px 44px 0 0;background:#0B0E26}
+.final .bg{position:absolute;inset:0}
+.final .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.45}
+.final .in{position:relative;padding:clamp(96px,12vw,170px) 0 clamp(56px,6vw,80px)}
+.final h2{font-size:clamp(46px,7.4vw,104px);max-width:12ch;margin:0 auto}
+.final .lead{color:#E2E4F2;margin:22px auto 0;max-width:34ch}
+.final .btn{margin-top:36px}
+footer{position:relative;margin-top:clamp(72px,8vw,110px);padding-top:26px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#A9ADC6;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Botão fixo (sempre visível) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:3px solid var(--gold);box-shadow:0 -14px 34px -18px rgba(20,24,51,.35)}
+.sticky .in{max-width:var(--wrap);margin:0 auto;padding:11px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sticky .p{font-weight:700;font-size:13px;color:var(--muted);line-height:1.25}
+.sticky .p b{display:block;font-family:var(--h);font-weight:800;font-size:23px;color:var(--ink);letter-spacing:-.03em}
+.sticky .p .cd{color:var(--red)}
+.sticky .btn{padding:16px 28px;font-size:18px;box-shadow:none}
+
+/* Entrada */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in-view{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(105%) rotate(2.5deg);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.split.in-view .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.split .w>span{opacity:1!important;transform:none!important;transition:none}}
+
+/* Celular */
+@media (max-width:860px){
+  :root{--top:56px}
+  body{font-size:16px;padding-bottom:78px}
+  .topbar{font-size:12.5px}
+  .fixa{min-height:auto;align-items:flex-end}
+  .fixa .wrap{padding-top:58vh;padding-bottom:64px;text-align:center}
+  .fixa .txt{margin:0 auto}
+  .fixa.dir .txt{margin:0 auto}
+  .fixa p.t{margin-left:auto;margin-right:auto}
+  .fixa .bg img{object-position:var(--mp,70% 50%)}
+  .fixa .shade{background:linear-gradient(0deg,rgba(10,13,40,.94) 0%,rgba(10,13,40,.82) 34%,rgba(10,13,40,.25) 56%,rgba(10,13,40,0) 70%)!important}
+  .produto .show,.oferta .grid,.faq .grid{grid-template-columns:1fr}
+  .feat{grid-template-columns:70px 1fr}.feat .n{font-size:34px}
+  .ritual .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;gap:10px;padding-top:calc(var(--top) + 12px);padding-bottom:84px}
+  .ritual .txtcol{text-align:center}
+  .ritual h2{font-size:34px}
+  .ritual .steps{margin-top:14px;gap:6px;position:relative;min-height:70px}
+  .ritual .st{position:absolute;inset:0;grid-template-columns:1fr;opacity:0;text-align:center}
+  .ritual .st.on{opacity:1}
+  .ritual .st b{padding:0}
+  .ritual .st p{display:none}
+  .stage{height:100%;min-height:300px}
+  .mesa{grid-template-columns:repeat(2,1fr);gap:16px;max-width:420px}
+  .itens{grid-template-columns:1fr 1fr;gap:40px 16px}
+  .item{text-align:center}
+  .item .im{height:170px}
+  .item h3{font-size:19px}
+  .item p{font-size:14px}
+  .oferta .pic{position:static;max-width:440px;margin:0 auto}
+  .garantia .in{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .garantia p{margin-left:auto;margin-right:auto}
+  .faq .head{text-align:center}
+  .final{border-radius:28px 28px 0 0}
+  footer{justify-content:center;text-align:center}
+  .btn{width:100%;padding:20px 22px}
+  .btn.line{width:auto}
+  .sticky .btn{width:auto;padding:15px 20px;font-size:17px}
+  .vsl .play{width:76px;height:76px;margin:-38px 0 0 -38px}
+  .vsl{box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 4px rgba(255,194,26,.9)}
+}
+</style>
+</head>
+<body>
+
+<!-- Contador: preço de lançamento até 31/12 -->
+<div class="topbar" role="status">
+  <span>Preço de lançamento acaba em <span class="cd" data-cd>00d 00:00:00</span></span>
+  <span class="sub">Depois volta para o valor original de R$ 97</span>
+</div>
+
+<!-- CAPA -->
+<header class="hero night">
+  <div class="wrap">
+    <p class="eyebrow rv">Para pais e mães cristãos</p>
+    <h1 class="split">Seu filho dorme conversando com Jesus. <span class="gold">Toda noite.</span></h1>
+    <p class="lead rv">365 cartinhas de oração para ler na cama. Uma por noite. Leva 1 minuto.</p>
+
+    <!-- VSL: quando o vídeo estiver pronto, coloque o arquivo na pasta e preencha data-src (ex.: assets/vsl.mp4) -->
+    <div class="vsl rv" data-src="" aria-label="Assistir ao vídeo">
+      <img src="assets/img/vsl-poster.webp" alt="365 Noites com Jesus">
+      <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></div>
+      <div class="tag">Assista antes de comprar</div>
+    </div>
+
+    <div class="cta rv">
+      <a class="btn" href="#oferta">Quero as 365 noites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="price-line"><b>4x de R$ 5,06</b> ou R$ 17,90 à vista</p>
+    </div>
+    <div class="trust rv">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg>Acesso na hora</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg>365 cartas ilustradas</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia de 7 dias</span>
+    </div>
+  </div>
+</header>
+
+<!-- FOTO FIXA 1: a mãe lendo a carta -->
+<section class="fixa" style="--mp:72% 50%">
+  <div class="bg"><img src="assets/img/fundo-mae.webp" alt="Mãe lendo uma carta de oração para o filho na cama"></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(10,13,40,.78) 0%,rgba(10,13,40,.45) 42%,rgba(10,13,40,0) 68%)"></div>
+  <div class="wrap">
+    <div class="txt">
+      <p class="eyebrow rv">Hoje à noite</p>
+      <h2 class="split">Seu filho vai dormir ouvindo alguma coisa.</h2>
+      <p class="big rv">Que seja a sua voz falando de Jesus.</p>
+      <p class="t rv">A hora de dormir é quando a criança mais escuta. <b>O que ela ouve ali, ela leva para a vida.</b> Você só precisa de 1 minuto e da carta certa na mão.</p>
+    </div>
+  </div>
+</section>
+
+<!-- O PRODUTO -->
+<section class="produto">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Apresentando</p>
+      <h2 class="split">365 Noites com Jesus</h2>
+      <p class="lead rv">Um baralho de oração para a hora de dormir. Ela tira uma carta. Você lê. Os dois dizem Amém.</p>
+    </div>
+    <div class="show">
+      <div class="rv"><img src="assets/img/produto.webp" alt="Caixinha e cartas do 365 Noites com Jesus" loading="lazy"></div>
+      <div class="feats">
+        <div class="feat rv"><span class="n">365</span><div><h3>Orações diferentes</h3><p>Nenhuma noite repete. É um ano inteiro de conversa com Deus.</p></div></div>
+        <div class="feat rv"><span class="n">1 min</span><div><h3>Por noite</h3><p>Cabe até no dia mais corrido. Sem preparar nada.</p></div></div>
+        <div class="feat rv"><span class="n">23</span><div><h3>Temas do dia a dia</h3><p>Medo do escuro, amigos, escola, família, gratidão, histórias da Bíblia.</p></div></div>
+        <div class="feat rv"><span class="n">1</span><div><h3>Versículo em cada carta</h3><p>Escrito do jeito que criança entende, com a referência da Bíblia.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL: a carta sai da caixinha conforme a pessoa desce -->
+<section class="ritual" id="ritual">
+  <div class="sky night"></div>
+  <div class="wrap pin">
+    <div class="txtcol">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Toda noite, 1 minuto.</h2>
+      <div class="steps">
+        <div class="st on" data-st="0"><b>01</b><div><h3>Ela tira uma carta</h3><p>Sem ordem. A surpresa faz a criança pedir a hora da oração.</p></div></div>
+        <div class="st" data-st="1"><b>02</b><div><h3>Você lê em voz alta</h3><p>Versículo e oração curtinha. Está tudo escrito, é só ler.</p></div></div>
+        <div class="st" data-st="2"><b>03</b><div><h3>Amém. Boa noite.</h3><p>Ela dorme em paz. E você fecha o dia do jeito certo.</p></div></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="amem">Amém!</div>
+      <div class="boxwrap">
+        <img class="cx b" src="assets/img/caixa.webp" alt="Caixinha do 365 Noites com Jesus">
+        <div class="carta"><img class="b" src="assets/img/carta-17.webp" alt=""><img class="f" src="assets/img/carta-01.webp" alt="Carta de oração"></div>
+        <img class="cx f" src="assets/img/caixa-frente.webp" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARALHO: a pessoa vira as cartas -->
+<section class="baralho night">
+  <div class="wrap">
+    <p class="eyebrow rv">Vire uma carta</p>
+    <h2 class="split">Olha as cartas por dentro.</h2>
+    <p class="lead rv">Toque em qualquer carta para ler a oração. Ou deixe a sorte escolher, do jeito que seu filho vai fazer.</p>
+    <div class="mesa" id="mesa">
+      <button aria-label="Virar carta 1"><img class="b" src="assets/img/carta-17.webp" alt=""><img class="f" alt=""></button>
+      <button aria-label="Virar carta 2"><img class="b" src="assets/img/carta-17.webp" alt=""><img class="f" alt=""></button>
+      <button aria-label="Virar carta 3"><img class="b" src="assets/img/carta-17.webp" alt=""><img class="f" alt=""></button>
+      <button aria-label="Virar carta 4"><img class="b" src="assets/img/carta-17.webp" alt=""><img class="f" alt=""></button>
+    </div>
+    <div class="dica rv">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4.3 14.6a1.6 1.6 0 0 1 2.4-2.1L9 14.5"/></svg>Toque numa carta para virar</span>
+      <button class="btn line" id="sortear" type="button">Tirar uma carta aleatória</button>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ RECEBE -->
+<section class="recebe">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Chega no seu e-mail na hora</p>
+      <h2 class="split">Tudo o que você vai receber</h2>
+      <p class="lead rv">É um produto digital. Você baixa tudo na área de membros e usa do jeito que preferir.</p>
+    </div>
+    <div class="itens">
+      <div class="item rv"><div class="im"><img src="assets/img/leque.webp" alt="365 cartas de oração" loading="lazy"></div><span class="n">01</span><h3>365 cartas de oração</h3><p>Uma para cada noite do ano, com cena, versículo e oração.</p></div>
+      <div class="item rv"><div class="im"><img src="assets/img/celular-carta.webp" alt="Versão para o celular" loading="lazy"></div><span class="n">02</span><h3>Versão para o celular</h3><p>Uma carta por página e sumário por tema. Lê hoje à noite.</p></div>
+      <div class="item rv"><div class="im"><img src="assets/img/folhas.webp" alt="Folhas para imprimir" loading="lazy"></div><span class="n">03</span><h3>Folhas para imprimir</h3><p>46 folhas A4 com marca de corte, 8 cartas por folha.</p></div>
+      <div class="item rv"><div class="im"><img class="sh" src="assets/img/carta-17.webp" alt="Verso das cartas" loading="lazy" style="border-radius:12px"></div><span class="n">04</span><h3>Verso das cartas</h3><p>O céu de estrelas para imprimir atrás e fechar o baralho.</p></div>
+      <div class="item rv"><div class="im"><img class="sh" src="assets/img/guia.webp" alt="Guia de impressão" loading="lazy"></div><span class="n">05</span><h3>Guia de impressão</h3><p>O que pedir na gráfica e como imprimir em casa.</p></div>
+      <div class="item rv"><div class="im"><img class="sh" src="assets/img/video-capa.webp" alt="Vídeo passo a passo" loading="lazy"></div><span class="n">06</span><h3>Vídeo passo a passo</h3><p>Mostra onde está cada arquivo e como começar hoje.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOTO FIXA 2: Jesus e a criança dormindo -->
+<section class="fixa dir" style="--mp:30% 50%">
+  <div class="bg"><img src="assets/img/fundo-dormindo.webp" alt="Criança dormindo em paz com Jesus ao lado" loading="lazy"></div>
+  <div class="shade" style="background:linear-gradient(270deg,rgba(10,13,40,.8) 0%,rgba(10,13,40,.45) 42%,rgba(10,13,40,0) 68%)"></div>
+  <div class="wrap">
+    <div class="txt">
+      <p class="eyebrow rv">Daqui a um ano</p>
+      <h2 class="split">Ele não vai lembrar dos vídeos.</h2>
+      <p class="big rv">Vai lembrar de você do lado da cama, falando com Jesus.</p>
+      <p class="t rv">São 365 noites. <b>Uma por vez, 1 minuto de cada vez.</b> É assim que a fé vira hábito.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta" id="oferta">
+  <div class="wrap grid">
+    <div class="pic rv"><img src="assets/img/produto.webp" alt="Cartas do 365 Noites com Jesus" loading="lazy"></div>
+    <div class="box rv">
+      <p class="eyebrow">Preço de lançamento</p>
+      <h2>Tudo o que você recebe hoje</h2>
+      <ul class="stack">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg><span>365 cartas de oração ilustradas<small>Uma para cada noite do ano</small></span><s>R$ 97</s></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Versão para o celular<small>Com sumário por tema</small></span><s>R$ 37</s></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg><span>46 folhas A4 prontas para imprimir<small>Com sangria e marca de corte</small></span><s>R$ 47</s></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Verso das cartas<small>Céu de estrelas com Jesus orando</small></span><s>R$ 19</s></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Guia de impressão<small>O que pedir na gráfica e como imprimir em casa</small></span><s>R$ 27</s></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Vídeo passo a passo<small>Mostra onde está cada arquivo</small></span><s>R$ 15</s></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Acesso para sempre<small>Baixa quantas vezes quiser</small></span><em>Incluso</em></li>
+      </ul>
+      <div class="preco">
+        <span class="de">Valor de tudo: <s>R$ 242</s></span>
+        <span class="de">Depois de 31/12 volta para: <s>R$ 97</s></span>
+        <span class="hoje">Hoje você leva tudo por</span>
+        <div class="parc"><span class="x">4x de</span><span class="valor">R$ 5,06</span></div>
+        <span class="avista">ou <b>R$ 17,90</b> à vista no Pix</span>
+      </div>
+      <div class="timer"><span>Esse preço acaba em</span><span class="cd" data-cd>00d 00:00:00</span></div>
+      <a class="btn full" data-checkout href="https://pay.cakto.com.br/3bc6juz_1476921">Quero as 365 noites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="pay"><span>Pix</span><span>Cartão de crédito</span><span>Compra segura</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia night">
+  <div class="wrap">
+    <div class="in rv">
+      <div class="selo"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h2>O risco é todo meu.</h2>
+        <p>Use as cartas por 7 noites. Se não gostar, peça o reembolso e recebe 100% de volta. Sem pergunta e sem burocracia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERGUNTAS -->
+<section class="faq">
+  <div class="wrap grid">
+    <div class="head"><h2 class="split">Perguntas rápidas</h2></div>
+    <div>
+      <details><summary>Serve para família católica e evangélica?<i></i></summary><p>Serve para as duas. As orações falam com Jesus e usam a Bíblia, sem temas que dividem as igrejas.</p></details>
+      <details><summary>Para qual idade?<i></i></summary><p>De 3 a 10 anos. Os pequenos escutam você ler. Os maiores já leem sozinhos.</p></details>
+      <details><summary>Como eu recebo?<i></i></summary><p>Na hora, no seu e-mail. Você entra na área de membros e baixa tudo: a versão para o celular, as folhas para imprimir, o verso e o guia.</p></details>
+      <details><summary>Chega alguma coisa pelo correio?<i></i></summary><p>Não. É um produto digital. Você recebe os arquivos, lê no celular e imprime se quiser o baralho de papel.</p></details>
+      <details><summary>Preciso imprimir?<i></i></summary><p>Não. Dá para ler direto no celular hoje à noite. Se quiser as cartas de papel, o guia mostra como fazer na gráfica ou em casa.</p></details>
+      <details><summary>Tem mensalidade?<i></i></summary><p>Não. Paga uma vez e é seu para sempre.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="bg"><img src="assets/img/cena19.webp" alt="" loading="lazy"></div>
+  <div class="wrap in">
+    <h2 class="split">A primeira noite pode ser hoje.</h2>
+    <p class="lead">Daqui a um ano, são 365 orações que seu filho fez do seu lado.</p>
+    <a class="btn" data-checkout href="https://pay.cakto.com.br/3bc6juz_1476921">Quero as 365 noites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="price-line" style="color:#C9CDEB"><b style="color:#fff">4x de R$ 5,06</b> ou R$ 17,90 à vista · acaba em <span class="cd" data-cd>00d 00:00:00</span></p>
+    <footer><span>365 Noites com Jesus</span><span>Produto digital. Pagamento processado pela Cakto.</span></footer>
+  </div>
+</section>
+
+<!-- Botão fixo -->
+<div class="sticky" id="sticky">
+  <div class="in">
+    <div class="p"><b>4x de R$ 5,06</b>acaba em <span class="cd" data-cd>00d 00:00:00</span></div>
+    <a class="btn" data-checkout href="https://pay.cakto.com.br/3bc6juz_1476921">Quero agora</a>
+  </div>
+</div>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  // Altura real da barra do topo (no celular ela quebra em duas linhas)
+  var topbar = document.querySelector('.topbar');
+  function topH(){ document.documentElement.style.setProperty('--top', topbar.offsetHeight + 'px'); }
+  topH(); addEventListener('resize', topH);
+
+  // Prazo do preço de lançamento (horário de Brasília)
+  var FIM = new Date('2026-12-31T23:59:59-03:00').getTime();
+  var cds = document.querySelectorAll('[data-cd]');
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var s = Math.max(0, Math.floor((FIM - Date.now())/1000));
+    var d = Math.floor(s/86400); s%=86400;
+    var t = pad(d)+'d '+pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+    for (var i=0;i<cds.length;i++) cds[i].textContent = t;
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Títulos: palavras sobem
+  document.querySelectorAll('.split').forEach(function(el){
+    function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(c){
+        if (c.nodeType===3){
+          var frag=document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(p){
+            if(!p) return;
+            if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return;}
+            var w=document.createElement('span');w.className='w';
+            var i=document.createElement('span');i.textContent=p;w.appendChild(i);frag.appendChild(w);
+          });
+          node.replaceChild(frag,c);
+        } else if (c.nodeType===1 && c.tagName!=='BR') wrap(c);
+      });
+    }
+    wrap(el);
+    el.querySelectorAll('.w>span').forEach(function(s,k){s.style.transitionDelay=(k*0.045)+'s'});
+  });
+
+  // Entrada no scroll
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.split').forEach(function(el){io.observe(el)});
+
+  // Cartas da frente disponíveis (cartas reais do baralho)
+  var FRENTES = []; for (var k=1;k<=16;k++) FRENTES.push('assets/img/carta-'+(k<10?'0'+k:k)+'.webp');
+  function embaralha(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  // Baralho: clique vira a carta; botão tira uma aleatória
+  var mesa = document.getElementById('mesa');
+  var btns = Array.prototype.slice.call(mesa.querySelectorAll('button'));
+  var pilha = embaralha(FRENTES);
+  function nova(){ if(!pilha.length) pilha = embaralha(FRENTES); return pilha.pop(); }
+  btns.forEach(function(b){
+    b.querySelector('.f').src = nova();
+    b.addEventListener('click', function(){
+      if (b.classList.contains('open')){
+        b.classList.remove('open');
+        setTimeout(function(){ b.querySelector('.f').src = nova(); }, 500);
+      } else b.classList.add('open');
+    });
+  });
+  document.getElementById('sortear').addEventListener('click', function(){
+    var abertas = btns.filter(function(b){return b.classList.contains('open')});
+    abertas.forEach(function(b){ b.classList.remove('open'); });
+    var alvo = btns[Math.floor(Math.random()*btns.length)];
+    setTimeout(function(){
+      alvo.querySelector('.f').src = nova();
+      alvo.classList.add('open');
+      alvo.scrollIntoView({block:'nearest', behavior:'smooth'});
+    }, abertas.length ? 650 : 50);
+  });
+
+  // Ritual: a carta sai da caixinha, vira e termina no Amém
+  if (window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    var sec = document.getElementById('ritual');
+    var carta = sec.querySelector('.carta'), caixas = sec.querySelectorAll('.cx');
+    var amem = sec.querySelector('.amem'), sky = sec.querySelector('.sky');
+    var sts = sec.querySelectorAll('.st');
+    function passo(i){ sts.forEach(function(s,k){ s.classList.toggle('on', k===i); }); sec.classList.toggle('dark', gsap.getProperty(sky,'opacity') > .5); }
+    var tl = gsap.timeline({
+      defaults:{ease:'power2.inOut'},
+      scrollTrigger:{
+        trigger: sec, start:'top top', end:'+=260%', scrub: 0.8, pin: sec.querySelector('.pin'), pinSpacing: true,
+        onUpdate: function(st){ var p = st.progress; passo(p < .34 ? 0 : p < .68 ? 1 : 2); }
+      }
+    });
+    tl.to({}, {duration: .25})
+      .to(carta, {yPercent: -78, rotate: -5, duration: 1})                              // sai da caixinha
+      .set(carta, {zIndex: 5})
+      .to(caixas, {yPercent: 45, opacity: 0, duration: .8}, '>-0.05')                   // caixinha desce
+      .to(carta, {yPercent: -6, rotate: 0, scale: 1.55, rotateY: 180, duration: 1.2}, '<') // vira para a oração
+      .to({}, {duration: .5})
+      .to(sky, {opacity: 1, duration: .9})                                              // vira noite
+      .to(carta, {scale: 1.35, yPercent: 4, duration: .9}, '<')
+      .fromTo(amem, {opacity: 0, y: 30, scale: .8}, {opacity: 1, y: 0, scale: 1, duration: .7}, '<.3')
+      .to({}, {duration: .5});
+  }
+
+  // VSL: toca o vídeo quando o arquivo estiver configurado em data-src
+  var vsl = document.querySelector('.vsl');
+  vsl.addEventListener('click', function(){
+    var src = vsl.getAttribute('data-src');
+    if (!src){ document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); return; }
+    if (vsl.querySelector('video')) return;
+    var v = document.createElement('video');
+    v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+    vsl.innerHTML = ''; vsl.appendChild(v); v.play();
+  });
+  document.querySelectorAll('a[href="#oferta"]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); });
+  });
+
+  // Mantém UTMs da página no link do checkout
+  if (location.search){
+    document.querySelectorAll('[data-checkout]').forEach(function(a){
+      a.href += (a.href.indexOf('?')<0?'?':'&') + location.search.slice(1);
+    });
+  }
+})();
+</script>
+</body>
+</html>
