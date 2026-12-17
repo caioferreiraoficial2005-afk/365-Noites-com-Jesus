@@ -69,6 +69,16 @@ h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;line-height:1.1}
 .vsl img,.vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vsl .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--gold);color:var(--ink);display:grid;place-items:center;transition:transform .25s}
 .vsl:hover .play{transform:scale(1.06)}
+.vsl .ouvir{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--gold);color:var(--ink);padding:22px 30px;display:flex;align-items:center;gap:18px;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:ouvirPulse 1.6s ease-in-out infinite;white-space:nowrap}
+.vsl .ouvir svg{width:46px;height:46px;flex:none}
+.vsl .ouvir small{display:block;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.vsl .ouvir b{display:block;font-weight:800;font-size:28px;line-height:1.1}
+.vsl .veu{position:absolute;inset:0;background:rgba(11,15,46,.35)}
+.vsl .barra{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.25)}
+.vsl .barra i{display:block;height:100%;width:0;background:var(--gold)}
+.vsl.tocando{cursor:default}
+@keyframes ouvirPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.vsl .ouvir{animation:none}}
 .vsl .play svg{width:34px;height:34px;margin-left:6px}
 .vsl .tag{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px}
 .hero .cta{margin-top:clamp(30px,3vw,42px)}
@@ -267,6 +277,7 @@ footer{position:relative;margin-top:clamp(72px,8vw,110px);padding-top:26px;borde
   .btn.line{width:auto}
   .sticky .btn{width:auto;padding:15px 20px;font-size:17px}
   .vsl .play{width:76px;height:76px;margin:-38px 0 0 -38px}
+  .vsl .ouvir{padding:14px 18px;gap:12px}.vsl .ouvir svg{width:32px;height:32px}.vsl .ouvir b{font-size:19px}.vsl .ouvir small{font-size:11px}.vsl .barra{height:6px}
   .vsl{box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 4px rgba(255,194,26,.9)}
 }
 </style>
@@ -611,14 +622,35 @@ fbq('track', 'PageView');
 
   // VSL: toca o vídeo quando o arquivo estiver configurado em data-src
   var vsl = document.querySelector('.vsl');
-  vsl.addEventListener('click', function(){
+  (function(){
     var src = vsl.getAttribute('data-src');
-    if (!src){ document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); return; }
-    if (vsl.querySelector('video')) return;
+    if (!src){ vsl.addEventListener('click', function(){ document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); }); return; }
+    var poster = vsl.querySelector('img').getAttribute('src');
     var v = document.createElement('video');
-    v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
-    vsl.innerHTML = ''; vsl.appendChild(v); v.play();
-  });
+    v.src = src; v.poster = poster; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('preload','auto');
+    v.disablePictureInPicture = true; v.setAttribute('controlslist','nodownload nofullscreen noremoteplayback');
+    var ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+    vsl.innerHTML = '<div class="veu"></div><div class="ouvir">' + ICO + '<span><small>Seu vídeo já começou</small><b>Toque para ouvir</b></span></div><div class="barra"><i></i></div>';
+    vsl.insertBefore(v, vsl.firstChild);
+    var veu = vsl.querySelector('.veu'), box = vsl.querySelector('.ouvir'), bar = vsl.querySelector('.barra i');
+    var som = false, fim = false;
+    v.play().catch(function(){});
+    function ligar(){
+      som = true; fim = false; v.loop = false; v.muted = false; v.currentTime = 0;
+      v.play().catch(function(){});
+      veu.style.display = 'none'; box.style.display = 'none'; vsl.classList.add('tocando');
+    }
+    vsl.addEventListener('click', function(){ if (!som || fim) ligar(); });
+    v.addEventListener('timeupdate', function(){ if (som && v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
+    v.addEventListener('pause', function(){ if (som && !fim && !v.ended && !document.hidden) v.play().catch(function(){}); });
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden && !fim && v.paused) v.play().catch(function(){}); });
+    v.addEventListener('ended', function(){
+      fim = true; vsl.classList.remove('tocando');
+      box.querySelector('small').textContent = 'Quer ver de novo?'; box.querySelector('b').textContent = 'Assistir outra vez';
+      veu.style.display = ''; box.style.display = '';
+    });
+  })();
   document.querySelectorAll('a[href="#oferta"]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); });
   });
